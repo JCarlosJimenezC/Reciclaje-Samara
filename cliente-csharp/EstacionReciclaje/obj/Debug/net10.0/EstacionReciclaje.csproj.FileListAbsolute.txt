@@ -1,0 +1,14 @@
+C:\Users\JCarl\Downloads\Reciclaje-Samara\cliente-csharp\EstacionReciclaje\bin\Debug\net10.0\EstacionReciclaje.exe
+C:\Users\JCarl\Downloads\Reciclaje-Samara\cliente-csharp\EstacionReciclaje\bin\Debug\net10.0\EstacionReciclaje.deps.json
+C:\Users\JCarl\Downloads\Reciclaje-Samara\cliente-csharp\EstacionReciclaje\bin\Debug\net10.0\EstacionReciclaje.runtimeconfig.json
+C:\Users\JCarl\Downloads\Reciclaje-Samara\cliente-csharp\EstacionReciclaje\bin\Debug\net10.0\EstacionReciclaje.dll
+C:\Users\JCarl\Downloads\Reciclaje-Samara\cliente-csharp\EstacionReciclaje\bin\Debug\net10.0\EstacionReciclaje.pdb
+C:\Users\JCarl\Downloads\Reciclaje-Samara\cliente-csharp\EstacionReciclaje\obj\Debug\net10.0\EstacionReciclaje.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\JCarl\Downloads\Reciclaje-Samara\cliente-csharp\EstacionReciclaje\obj\Debug\net10.0\EstacionReciclaje.AssemblyInfoInputs.cache
+C:\Users\JCarl\Downloads\Reciclaje-Samara\cliente-csharp\EstacionReciclaje\obj\Debug\net10.0\EstacionReciclaje.AssemblyInfo.cs
+C:\Users\JCarl\Downloads\Reciclaje-Samara\cliente-csharp\EstacionReciclaje\obj\Debug\net10.0\EstacionReciclaje.csproj.CoreCompileInputs.cache
+C:\Users\JCarl\Downloads\Reciclaje-Samara\cliente-csharp\EstacionReciclaje\obj\Debug\net10.0\EstacionReciclaje.dll
+C:\Users\JCarl\Downloads\Reciclaje-Samara\cliente-csharp\EstacionReciclaje\obj\Debug\net10.0\refint\EstacionReciclaje.dll
+C:\Users\JCarl\Downloads\Reciclaje-Samara\cliente-csharp\EstacionReciclaje\obj\Debug\net10.0\EstacionReciclaje.pdb
+C:\Users\JCarl\Downloads\Reciclaje-Samara\cliente-csharp\EstacionReciclaje\obj\Debug\net10.0\EstacionReciclaje.genruntimeconfig.cache
+C:\Users\JCarl\Downloads\Reciclaje-Samara\cliente-csharp\EstacionReciclaje\obj\Debug\net10.0\ref\EstacionReciclaje.dll
