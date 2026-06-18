@@ -1,6 +1,8 @@
 # Reciclaje Sámara
 
-Sistema de gestión de reciclaje para la localidad de **Sámara, Guanacaste, Costa Rica**.
+> Sistema de gestión de reciclaje para la localidad de **Sámara, Guanacaste, Costa Rica**.
+
+> **Nota:** Este proyecto requiere PHP y .NET instalados localmente. No es compatible con GitHub Pages (que solo sirve HTML/CSS/JS estático). Para verlo en funcionamiento siga las instrucciones de instalación más abajo.
 
 ## Arquitectura
 
@@ -44,37 +46,84 @@ Reciclaje-Samara/
 
 ---
 
-## Levantar el backend
+## Requisitos previos
 
-### Requisitos
-- PHP 8.x
-- Composer 2.x
+| Herramienta | Versión mínima | Descarga |
+|-------------|---------------|---------|
+| PHP | 8.2 | https://www.php.net/downloads |
+| Composer | 2.x | https://getcomposer.org |
+| .NET SDK | 10.0 | https://dotnet.microsoft.com/download |
 
-### Pasos
+Verifica que estén instalados:
+```bash
+php --version
+composer --version
+dotnet --version
+```
+
+---
+
+## Instalación paso a paso
+
+### 1. Clonar o descargar el proyecto
+
+```bash
+# Si usas Git
+git clone <url-del-repositorio> Reciclaje-Samara
+cd Reciclaje-Samara
+
+# O simplemente descarga el ZIP y descomprímelo
+```
+
+---
+
+### 2. Configurar el backend (Laravel)
+
+Abre una terminal y ejecuta **en orden**:
 
 ```bash
 cd backend-laravel
+```
 
-# Instalar dependencias (ya hecho si clonaste el repo con vendor/)
+**Instalar dependencias PHP:**
+```bash
 composer install
+```
 
-# Copiar variables de entorno
+**Configurar variables de entorno:**
+```bash
+# En Windows (PowerShell)
+copy .env.example .env
+
+# En Mac/Linux
 cp .env.example .env
+```
+
+**Generar clave de la aplicación:**
+```bash
 php artisan key:generate
+```
 
-# Crear la base de datos y correr migraciones
+**Crear las tablas en la base de datos:**
+```bash
 php artisan migrate
+```
 
-# Cargar datos de prueba (materiales, estaciones y usuarios de Sámara)
+**Cargar datos de prueba** (materiales, estaciones y 5 usuarios de Sámara):
+```bash
 php artisan db:seed
+```
 
-# Levantar el servidor
+**Levantar el servidor:**
+```bash
 php artisan serve
 ```
 
 El backend queda disponible en **http://localhost:8000**
 
 Panel de administración: **http://localhost:8000/admin**
+
+> Deja esta terminal abierta mientras uses la aplicación.
 
 ---
 
@@ -103,37 +152,43 @@ Panel de administración: **http://localhost:8000/admin**
 
 ---
 
-## Correr el cliente C#
+### 3. Correr el cliente C# (estación de reciclaje)
 
-### Requisitos
-- .NET 10 SDK
-
-### Configurar la URL de la API
-
-En `cliente-csharp/EstacionReciclaje/Program.cs`, línea 3:
-
-```csharp
-const string API_BASE = "http://localhost:8000/api/";
-```
-
-Si el servidor Laravel corre en otra dirección, cámbiala aquí. También puedes cambiar el `ESTACION_ID` (línea 4) para identificar qué estación física es esta terminal.
-
-### Ejecutar
+Abre **una segunda terminal** (sin cerrar la del backend) y ejecuta:
 
 ```bash
 cd cliente-csharp/EstacionReciclaje
 dotnet run
 ```
 
+**Usuarios de prueba disponibles:**
+
+| Nombre | Cédula |
+|--------|--------|
+| María Vargas Mora | `5-0123-0456` |
+| Carlos Jiménez Solís | `5-0234-0567` |
+| Ana Rojas Campos | `5-0345-0678` |
+| Luis Pérez Ulate | `5-0456-0789` |
+| Sofía Murillo Vega | `5-0567-0890` |
+
 ### Flujo de uso en la estación
 
-1. El operario ingresa la **cédula** del ciudadano
-2. El sistema valida el usuario contra la API y muestra sus puntos
-3. Se selecciona el **material** de la lista
-4. Se ingresa la **cantidad** (kg, litros, etc.)
-5. Se muestra un preview de los puntos a ganar
-6. Al confirmar, se envía el registro a Laravel
-7. Se muestra la confirmación con el nuevo total de puntos
+1. Ingrese la **cédula** del ciudadano
+2. El sistema consulta la API y muestra su nombre y puntos actuales
+3. Seleccione el **material** de la lista numerada
+4. Ingrese la **cantidad** en kg (o la unidad indicada)
+5. Confirme — el sistema muestra los puntos que recibirá
+6. El registro se guarda en Laravel y se actualiza el total de puntos
+
+### Configurar otra URL de API (opcional)
+
+Si el servidor Laravel corre en otra máquina o puerto, edite la línea 3 de `Program.cs`:
+
+```csharp
+const string API_BASE = "http://localhost:8000/api/";
+//                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+//                       Cambie esto por la IP/puerto real
+```
 
 ---
 
@@ -187,6 +242,20 @@ updated_at
 | Aluminio | 30 pts/kg |
 | Aceite usado | 20 pts/litro |
 | Electrónicos | 25 pts/kg |
+
+---
+
+## Solución de problemas comunes
+
+| Error | Solución |
+|-------|----------|
+| `php: command not found` | Instalar PHP desde https://www.php.net/downloads y agregarlo al PATH |
+| `composer: command not found` | Instalar Composer desde https://getcomposer.org |
+| `dotnet: command not found` | Instalar .NET SDK desde https://dotnet.microsoft.com/download |
+| `No application encryption key has been specified` | Ejecutar `php artisan key:generate` |
+| `SQLSTATE: no such table` | Ejecutar `php artisan migrate` |
+| Cliente C# muestra "Error al conectar" | Verificar que `php artisan serve` esté corriendo en otra terminal |
+| Puerto 8000 ocupado | Usar `php artisan serve --port=8080` y actualizar `API_BASE` en `Program.cs` |
 
 ---
 
